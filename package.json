@@ -1,0 +1,24 @@
+{
+  "name": "monorepo-root",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"pnpm:dev:back\" \"pnpm:dev:front\"",
+    "dev:back": "pnpm --filter @monorepo-root/backend dev",
+    "dev:front": "pnpm --filter @monorepo-root/frontend dev",
+    "build": "pnpm --filter @monorepo-root/shared build && pnpm --filter @monorepo-root/backend build && pnpm --filter @monorepo-root/frontend build",
+    "check": "pnpm -r check",
+    "format": "pnpm -r format"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.17.1",
+  "devDependencies": {
+    "@biomejs/biome": "2.3.14",
+    "@types/node": "25.2.0",
+    "concurrently": "9.2.1",
+    "typescript": "5.9.3"
+  }
+}
